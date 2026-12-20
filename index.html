@@ -14,9 +14,7 @@
       --wm-opacity: 0.10;
       --wm-size: 72%;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: "Amiri", "Traditional Arabic", Georgia, serif;
@@ -28,400 +26,155 @@
       flex-direction: column;
       align-items: center;
     }
-
     .app { width: 100%; max-width: 1040px; }
-
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      background: #251c1f;
-      color: #f8f1e7;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 166, 58, 0.45);
-      margin-bottom: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      background: #251c1f; color: #f8f1e7; padding: 12px 16px; border-radius: 12px;
+      border: 1px solid rgba(212, 166, 58, 0.45); margin-bottom: 14px; font-family: system-ui, -apple-system, sans-serif;
     }
     .topbar h1 { margin: 0; font-size: 1.05rem; color: #f5d88c; }
     .mode-pill {
-      display: inline-block;
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(212, 166, 58, 0.2);
-      color: #f5d88c;
-      margin-right: 8px;
+      display: inline-block; font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(212, 166, 58, 0.2); color: #f5d88c; margin-right: 8px;
     }
     .actions { display: flex; flex-wrap: wrap; gap: 7px; }
-
     button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-weight: 700;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--accent);
-      color: #1f1408;
+      cursor: pointer; border: none; border-radius: 8px; padding: 8px 13px; font-weight: 700;
+      font-family: system-ui, -apple-system, sans-serif; background: var(--accent); color: #1f1408;
     }
-    button.secondary {
-      background: #3a2d31;
-      color: #f8f1e7;
-      border: 1px solid rgba(255,255,255,0.14);
-    }
+    button.secondary { background: #3a2d31; color: #f8f1e7; border: 1px solid rgba(255,255,255,0.14); }
     button.danger { background: #a82034; color: #fff; }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
-
-    /* واجهة المطور وشاشة كلمة السر */
     .hub-card {
-      background: #22191c;
-      color: #f8f1e7;
-      padding: 22px;
-      border-radius: 14px;
-      border: 1px solid rgba(212, 166, 58, 0.4);
-      font-family: system-ui, -apple-system, sans-serif;
-      margin-top: 12px;
+      background: #22191c; color: #f8f1e7; padding: 22px; border-radius: 14px;
+      border: 1px solid rgba(212, 166, 58, 0.4); font-family: system-ui, -apple-system, sans-serif; margin-top: 12px;
     }
     .hub-card h2 { margin: 0 0 10px; color: #f5d88c; }
-    .auth-box {
-      max-width: 420px;
-      margin: 40px auto;
-      text-align: center;
-    }
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
+    .auth-box { max-width: 420px; margin: 40px auto; text-align: center; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin-top: 14px; }
     .book-item {
-      background: #171214;
-      border: 1px solid rgba(212, 166, 58, 0.3);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: #171214; border: 1px solid rgba(212, 166, 58, 0.3); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
     .book-item h4 { margin: 0; color: #f5d88c; font-size: 1.05rem; }
     .book-item .meta { font-size: 0.82rem; color: #cbbec2; }
     .book-item .item-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .book-item .item-btns button { padding: 6px 10px; font-size: 0.78rem; }
-
     .panel {
-      display: none;
-      background: #22191c;
-      color: #f8f1e7;
-      padding: 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      border: 1px solid rgba(212, 166, 58, 0.35);
-      font-family: system-ui, -apple-system, sans-serif;
+      display: none; background: #22191c; color: #f8f1e7; padding: 16px; border-radius: 12px;
+      margin-bottom: 16px; border: 1px solid rgba(212, 166, 58, 0.35); font-family: system-ui, -apple-system, sans-serif;
     }
     .panel.open { display: block; }
     .panel h3 { margin: 0 0 12px; color: #f5d88c; font-size: 1rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      font-size: 0.82rem;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
     input, textarea, select {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid #59444a;
-      background: #140f11;
-      color: #fff;
-      font-family: inherit;
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #59444a;
+      background: #140f11; color: #fff; font-family: inherit;
     }
     input[type="range"] { padding: 2px 0; border: none; background: transparent; }
     .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      background: rgba(255,255,255,0.05);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      display: flex; align-items: center; gap: 8px; margin-top: 12px;
+      background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 8px; font-size: 0.88rem;
     }
     .check-row input { width: auto; }
-
-    .stage {
-      perspective: 1600px;
-      display: flex;
-      justify-content: center;
-      padding: 12px 0;
-    }
-
+    .stage { perspective: 1600px; display: flex; justify-content: center; padding: 12px 0; }
     .book-sheet {
-      width: 100%;
-      max-width: 560px;
-      min-height: 670px;
-      background: var(--paper-bg);
-      border-radius: 4px 16px 16px 4px;
-      box-shadow:
-        0 24px 55px rgba(0,0,0,0.65),
-        inset 12px 0 22px rgba(0,0,0,0.12);
-      border-right: 12px solid #2c0c16;
-      position: relative;
-      overflow: hidden;
+      width: 100%; max-width: 560px; min-height: 670px; background: var(--paper-bg);
+      border-radius: 4px 16px 16px 4px; box-shadow: 0 24px 55px rgba(0,0,0,0.65), inset 12px 0 22px rgba(0,0,0,0.12);
+      border-right: 12px solid #2c0c16; position: relative; overflow: hidden;
       transition: transform 0.38s cubic-bezier(0.22, 0.8, 0.25, 1), opacity 0.25s;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
     .book-sheet.flipping-next { transform: rotateY(-18deg) scale(0.97); opacity: 0.7; }
     .book-sheet.flipping-prev { transform: rotateY(18deg) scale(0.97); opacity: 0.7; }
-
-    /* 1. الغلاف الأمامي */
     .cover-front {
-      flex: 1;
-      background: linear-gradient(155deg, var(--cover-bg), var(--cover-dark));
-      color: #fff8ef;
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      position: relative;
+      flex: 1; background: linear-gradient(155deg, var(--cover-bg), var(--cover-dark)); color: #fff8ef;
+      padding: 30px 26px; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; text-align: center; position: relative;
     }
-    .cover-front .grad-name-script {
-      font-size: 2.8rem;
-      font-weight: 700;
-      margin: 6px 0 2px;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.3);
-    }
+    .cover-front .grad-name-script { font-size: 2.8rem; font-weight: 700; margin: 6px 0 2px; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+    .decorated-names { font-size: 1.15rem; color: #ffe89e; margin-top: 2px; letter-spacing: 0.4px; }
     .cover-photo-wrap {
-      width: 240px;
-      height: 310px;
-      border-radius: 140px 140px 18px 18px;
-      border: 4px solid rgba(255,255,255,0.85);
-      overflow: hidden;
-      background: rgba(255,255,255,0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
-      margin: 14px 0;
+      width: 240px; height: 310px; border-radius: 140px 140px 18px 18px; border: 4px solid rgba(255,255,255,0.85);
+      overflow: hidden; background: rgba(255,255,255,0.16); display: flex; align-items: center;
+      justify-content: center; box-shadow: 0 14px 30px rgba(0,0,0,0.35); margin: 14px 0;
     }
+    .cover-photo-wrap.frame-rect { border-radius: 12px; }
+    .cover-photo-wrap.frame-circle { width: 250px; height: 250px; border-radius: 50%; }
+    .cover-photo-wrap.frame-oval { width: 240px; height: 310px; border-radius: 50%; }
+    .cover-photo-wrap.frame-double { border-radius: 18px; outline: 3px solid var(--accent); outline-offset: -9px; }
     .cover-photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* 2. صفحة النقوط / العيدية الفكاهية */
     .noqoot-page {
-      flex: 1;
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      background: radial-gradient(circle at top, #fffdf8, #f3ebe0);
+      flex: 1; padding: 30px 26px; display: flex; flex-direction: column; align-items: center;
+      justify-content: space-between; text-align: center; background: radial-gradient(circle at top, #fffdf8, #f3ebe0);
     }
     .dinar-card {
-      width: 100%;
-      max-width: 360px;
-      background: linear-gradient(135deg, #2e6b4f, #4c9a71 55%, #24573f);
-      color: #fef9e7;
-      border: 2px solid #d4a63a;
-      border-radius: 14px;
-      padding: 22px 20px;
-      box-shadow: 0 12px 26px rgba(24, 65, 45, 0.35);
-      transform: rotate(-2deg);
-      font-family: system-ui, sans-serif;
+      width: 100%; max-width: 360px; background: linear-gradient(135deg, #2e6b4f, #4c9a71 55%, #24573f);
+      color: #fef9e7; border: 2px solid #d4a63a; border-radius: 14px; padding: 22px 20px;
+      box-shadow: 0 12px 26px rgba(24, 65, 45, 0.35); transform: rotate(-2deg); font-family: system-ui, sans-serif;
     }
-    .dinar-card .amount-joke {
-      font-size: 1.6rem;
-      font-weight: 800;
-      margin: 6px 0 10px;
-      color: #ffe89e;
-    }
+    .dinar-card .amount-joke { font-size: 1.6rem; font-weight: 800; margin: 6px 0 10px; color: #ffe89e; }
     .cliq-alias-box {
-      background: rgba(0,0,0,0.28);
-      border: 1px dashed #ffe89e;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 1.2rem;
-      letter-spacing: 1px;
-      direction: ltr;
-      margin: 12px 0;
-      user-select: all;
+      background: rgba(0,0,0,0.28); border: 1px dashed #ffe89e; padding: 10px 14px; border-radius: 8px;
+      font-size: 1.2rem; letter-spacing: 1px; direction: ltr; margin: 12px 0; user-select: all;
     }
-
-    /* 3 و 4. الإطار الكلاسيكي وتخطيط الدفتر */
-    .classic-page {
-      flex: 1;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-    }
+    .classic-page { flex: 1; padding: 24px; display: flex; flex-direction: column; }
     .classic-frame {
-      flex: 1;
-      border: 1.5px solid rgba(154, 48, 80, 0.45);
-      padding: 20px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      flex: 1; border: 1.5px solid rgba(154, 48, 80, 0.45); padding: 20px; position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
     }
-    /* خيار تخطيط الدفتر الكلاسيكي */
     .classic-frame.layout-lined {
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 31px,
-        rgba(154, 48, 80, 0.16) 32px
-      );
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(154, 48, 80, 0.16) 32px);
       background-position: 0 18px;
     }
     .classic-frame.layout-dotted {
-      background-image: radial-gradient(rgba(154, 48, 80, 0.24) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image: radial-gradient(rgba(154, 48, 80, 0.24) 1px, transparent 1px); background-size: 20px 20px;
     }
-
-    .corner {
-      position: absolute;
-      width: 30px;
-      height: 30px;
-      border-color: rgba(154, 48, 80, 0.65);
-      border-style: solid;
-      pointer-events: none;
-      z-index: 2;
-    }
+    .corner { position: absolute; width: 30px; height: 30px; border-color: rgba(154, 48, 80, 0.65); border-style: solid; pointer-events: none; z-index: 2; }
     .corner.tl { top: -2px; right: -2px; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
     .corner.tr { top: -2px; left: -2px; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
     .corner.bl { bottom: -2px; right: -2px; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
     .corner.br { bottom: -2px; left: -2px; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
-
-    .cap-top {
-      text-align: center;
-      margin-top: -28px;
-      font-size: 1.4rem;
-      position: relative;
-      z-index: 2;
-    }
+    .cap-top { text-align: center; margin-top: -28px; font-size: 1.4rem; position: relative; z-index: 2; }
     .watermark {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4.5rem;
-      font-weight: 700;
-      color: var(--cover-bg);
-      opacity: var(--wm-opacity);
-      pointer-events: none;
-      user-select: none;
-      z-index: 0;
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; font-weight: 700; color: var(--cover-bg); opacity: var(--wm-opacity);
+      pointer-events: none; user-select: none; z-index: 0;
     }
-    .watermark img {
-      max-width: var(--wm-size);
-      max-height: var(--wm-size);
-      object-fit: contain;
-    }
-    .page-inner {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
+    .watermark img { max-width: var(--wm-size); max-height: var(--wm-size); object-fit: contain; }
+    .page-inner { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .page-footer {
-      border-top: 1px dashed rgba(42,29,31,0.2);
-      padding-top: 8px;
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      color: rgba(42,29,31,0.72);
+      border-top: 1px dashed rgba(42,29,31,0.2); padding-top: 8px; font-size: 0.9rem;
+      display: flex; justify-content: space-between; color: rgba(42,29,31,0.72);
     }
     .page-form input, .page-form textarea {
-      background: rgba(255,255,255,0.85);
-      color: var(--ink);
-      border: 1px solid rgba(42,29,31,0.25);
+      background: rgba(255,255,255,0.85); color: var(--ink); border: 1px solid rgba(42,29,31,0.25);
     }
     .page-form textarea { min-height: 150px; resize: vertical; }
-
-    /* 5. الغلاف الخلفي */
     .cover-back {
-      flex: 1;
-      background: linear-gradient(155deg, var(--cover-dark), var(--cover-bg));
-      color: #fff8ef;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-align: center;
+      flex: 1; background: linear-gradient(155deg, var(--cover-dark), var(--cover-bg)); color: #fff8ef;
+      padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; text-align: center;
     }
-    .collage-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 12px 0;
-    }
-    .polaroid {
-      background: #fff;
-      padding: 6px 6px 18px;
-      border-radius: 4px;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.3);
-    }
-    .polaroid img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      display: block;
-    }
+    .collage-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 12px 0; }
+    .polaroid { background: #fff; padding: 6px 6px 18px; border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,0.3); }
+    .polaroid img { width: 100%; height: 120px; object-fit: cover; display: block; }
     .polaroid:nth-child(odd) { transform: rotate(-2deg); }
     .polaroid:nth-child(even) { transform: rotate(2deg); }
-
     .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-family: system-ui, sans-serif;
-      background: #f0e2c5;
-      color: #3a260a;
-      margin-bottom: 8px;
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem;
+      font-family: system-ui, sans-serif; background: #f0e2c5; color: #3a260a; margin-bottom: 8px;
     }
     .approval-box {
-      background: rgba(212,166,58,0.16);
-      border: 1px dashed var(--accent);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      font-family: system-ui, sans-serif;
-      margin-top: 10px;
+      background: rgba(212,166,58,0.16); border: 1px dashed var(--accent); border-radius: 10px;
+      padding: 12px; text-align: center; font-family: system-ui, sans-serif; margin-top: 10px;
     }
-    .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      font-family: system-ui, sans-serif;
-    }
-    .qr-box {
-      margin-top: 10px;
-      padding: 8px;
-      border: 1px dashed #444;
-      background: #fff;
-      border-radius: 8px;
-      display: inline-block;
-    }
+    .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; font-family: system-ui, sans-serif; }
+    .page-jump { display: flex; align-items: center; gap: 6px; color: #f8f1e7; font-size: 0.85rem; }
+    .page-jump input { width: 78px; padding: 6px 8px; text-align: center; }
+    .qr-box { margin-top: 10px; padding: 8px; border: 1px dashed #444; background: #fff; border-radius: 8px; display: inline-block; }
     .qr-print-only { display: none; }
     .hidden { display: none !important; }
-
     @media print {
       body { background: #fff; padding: 0; }
       .topbar, .panel, .nav, .no-print, .hub-card { display: none !important; }
@@ -432,8 +185,6 @@
 </head>
 <body>
   <div class="app">
-
-    <!-- 1. واجهة المطور (الرئيسية) -->
     <div id="devView" class="hidden">
       <div id="devAuthBox" class="hub-card auth-box">
         <h2>لوحة المطور</h2>
@@ -441,13 +192,9 @@
         <input id="devPassInput" type="password" placeholder="كلمة السر (الافتراضية: 2810)" style="margin:12px 0; text-align:center;" />
         <button onclick="loginDev()" style="width:100%;">دخول لوحة المطور</button>
       </div>
-
       <div id="devDashboard" class="hidden">
         <div class="topbar">
-          <div>
-            <h1 style="display:inline;">منصة دفاتر التخرج</h1>
-            <span class="mode-pill">واجهة المطور</span>
-          </div>
+          <div><h1 style="display:inline;">منصة دفاتر التخرج</h1><span class="mode-pill">واجهة المطور</span></div>
           <div class="actions">
             <button onclick="createNewBook()">+ إنشاء دفتر جديد</button>
             <button class="secondary" onclick="toggleDevSettings()">إعدادات المطور</button>
@@ -457,27 +204,19 @@
             <button class="danger" onclick="logoutDev()">قفل اللوحة</button>
           </div>
         </div>
-
         <div id="devSettingsPanel" class="panel">
           <h3>تغيير كلمة سر المطور</h3>
           <div class="grid" style="max-width:460px;">
-            <label>كلمة سر المطور الجديدة
-              <input id="newDevPass" type="text" placeholder="مثال: 2810" />
-            </label>
-            <div style="display:flex; align-items:flex-end;">
-              <button onclick="changeDevPassword()">حفظ كلمة السر</button>
-            </div>
+            <label>كلمة سر المطور الجديدة <input id="newDevPass" type="text" placeholder="مثال: 2810" /></label>
+            <div style="display:flex; align-items:flex-end;"><button onclick="changeDevPassword()">حفظ كلمة السر</button></div>
           </div>
         </div>
-
         <div class="hub-card">
           <h2>الدفاتر التي عملتها (<span id="booksCount">0</span>)</h2>
           <div id="booksList" class="books-grid"></div>
         </div>
       </div>
     </div>
-
-    <!-- 2. شاشة دخول الخريج -->
     <div id="ownerAuthBox" class="hub-card auth-box hidden">
       <h2>دخول الخريج</h2>
       <p id="ownerAuthSub" style="font-size:0.9rem; opacity:0.85;">أدخل كلمة سر الخريج لتخصيص الدفتر والموافقة على المباركات</p>
@@ -485,14 +224,9 @@
       <button onclick="loginOwner()" style="width:100%;">دخول الدفتر</button>
       <button class="secondary" onclick="goHome()" style="width:100%; margin-top:8px;">خروج للواجهة الرئيسية</button>
     </div>
-
-    <!-- 3. واجهة الدفتر (للخريج أو المباركين) -->
     <div id="bookView" class="hidden">
       <div class="topbar">
-        <div>
-          <h1 id="headerTitle" style="display:inline;">دفتر التخرج</h1>
-          <span class="mode-pill" id="modeBadge">وضع الخريج</span>
-        </div>
+        <div><h1 id="headerTitle" style="display:inline;">دفتر التخرج</h1><span class="mode-pill" id="modeBadge">وضع الخريج</span></div>
         <div class="actions">
           <div id="ownerActions" class="actions">
             <button class="secondary" onclick="toggleSettings()">تخصيص الدفتر</button>
@@ -506,780 +240,275 @@
           <button class="secondary" id="exitHomeBtn" onclick="goHome()">خروج للرئيسية</button>
         </div>
       </div>
-
-      <!-- لوحة تحكم الخريج الكاملة -->
       <div class="panel" id="settingsPanel">
-        <h3>إعدادات الخريج (صلاحيات مفتوحة كاملة)</h3>
-        <div class="grid">
-          <label>اسم الخريج <input id="cfgName" oninput="saveCfg()" /></label>
-          <label>التخصص <input id="cfgMajor" oninput="saveCfg()" /></label>
-          <label>سنة التخرج <input id="cfgYear" oninput="saveCfg()" /></label>
-          <label>اسم أسفل الصفحات <input id="cfgFooterName" oninput="saveCfg()" /></label>
-          <label>سنة أسفل الصفحات <input id="cfgFooterYear" oninput="saveCfg()" /></label>
-          <label>اسم الجامعة (للغلاف الخلفي) <input id="cfgUni" oninput="saveCfg()" /></label>
-          <label>لون الغلاف الأساسي <input type="color" id="cfgColor" oninput="saveCfg()" /></label>
-          <label>تخطيط الدفتر (كلاسيكي)
-            <select id="cfgLayout" onchange="saveCfg()">
-              <option value="plain">سادة كلاسيكي</option>
-              <option value="lined">مسطّر كلاسيكي</option>
-              <option value="dotted">منقّط هادئ</option>
-            </select>
-          </label>
-          <label>كلمة سر الخريج (لتعديل الدفتر)
-            <input id="cfgOwnerPass" oninput="saveCfg()" placeholder="2026" />
-          </label>
-          <label>نوع العلامة المائية
-            <select id="cfgWmType" onchange="saveCfg()">
-              <option value="text">كتابة</option>
-              <option value="image">صورة</option>
-              <option value="none">بدون</option>
-            </select>
-          </label>
-          <label>نص العلامة المائية <input id="cfgWatermark" oninput="saveCfg()" /></label>
-          <label>صورة العلامة المائية
-            <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'watermarkImage')" />
-          </label>
-          <label>شفافية العلامة المائية (<span id="wmOpacityVal">10%</span>)
-            <input type="range" id="cfgWmOpacity" min="2" max="45" oninput="saveCfg()" />
-          </label>
-          <label>حجم صورة العلامة المائية (<span id="wmSizeVal">72%</span>)
-            <input type="range" id="cfgWmSize" min="25" max="98" oninput="saveCfg()" />
-          </label>
-          <label>معرّف CliQ للعيدية <input id="cfgCliq" oninput="saveCfg()" /></label>
-          <label>العبارة الفكاهية للعيدية <input id="cfgNoqootJoke" oninput="saveCfg()" /></label>
-          <label>صورة الغلاف الأمامي <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'coverPhoto')" /></label>
-          <label>صورة صغيرة لصفحة الإهداء <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'dedicationPhoto')" /></label>
-          <label>صور الغلاف الخلفي (اختر أكثر من صورة) <input type="file" accept="image/*" multiple onchange="uploadBackCollage(this)" /></label>
-          <label>عدد صفحات التهاني <input type="number" id="cfgTotalPages" min="4" max="30" oninput="saveCfg()" /></label>
+        <h3>إعدادات الخريج</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button id="lockStateBtn" onclick="toggleLockBookData()">حفظ وتثبيت البيانات</button>
+          <span id="lockStatusText" style="align-self:center; font-size:0.85rem; color:#f5d88c;"></span>
         </div>
-        <div style="margin-top:8px;">
-          <button class="secondary" type="button" onclick="clearWatermarkImage()">إزالة صورة العلامة المائية</button>
-        </div>
-        <label style="margin-top:10px;">نص صفحة الشكر والإهداء
-          <textarea id="cfgDedication" rows="4" oninput="saveCfg()"></textarea>
-        </label>
-        <label style="margin-top:10px;">العبارة الختامية (الغلاف الخلفي)
-          <input id="cfgBackQuote" dir="ltr" style="text-align:left;" oninput="saveCfg()" />
-        </label>
-        <div class="check-row">
-          <input type="checkbox" id="cfgRequireApproval" onchange="saveCfg()" />
-          <label for="cfgRequireApproval" style="margin:0; font-size:0.9rem;">
-            إخفاء المباركات الجديدة تلقائياً حتى يضغط الخريج "موافقة وإظهار للجميع" (أطفئه لإظهار جميع المباركات تلقائياً مع القفل اليدوي)
-          </label>
+        <div id="cfgFieldsWrap">
+          <div class="grid">
+            <label>اسم الخريج <input id="cfgName" oninput="draftCfg()" /></label>
+            <label>أسماء مزخرفة إضافية <input id="cfgDecorNames" oninput="draftCfg()" placeholder="مثال: زَـيـد • أبو فلان" /></label>
+            <label>التخصص <input id="cfgMajor" oninput="draftCfg()" /></label>
+            <label>سنة التخرج <input id="cfgYear" oninput="draftCfg()" /></label>
+            <label>اسم أسفل الصفحات <input id="cfgFooterName" oninput="draftCfg()" /></label>
+            <label>سنة أسفل الصفحات <input id="cfgFooterYear" oninput="draftCfg()" /></label>
+            <label>اسم الجامعة (للغلاف الخلفي) <input id="cfgUni" oninput="draftCfg()" /></label>
+            <label>لون الغلاف الأساسي <input type="color" id="cfgColor" oninput="draftCfg()" /></label>
+            <label>إطار صورة الغلاف
+              <select id="cfgCoverFrame" onchange="draftCfg()">
+                <option value="arch">قوس كلاسيكي</option><option value="rect">مستطيل حاد</option>
+                <option value="circle">دائري</option><option value="oval">بيضوي</option>
+                <option value="double">إطار مزدوج ذهبي</option>
+              </select>
+            </label>
+            <label>تخطيط الدفتر (كلاسيكي)
+              <select id="cfgLayout" onchange="draftCfg()">
+                <option value="plain">سادة كلاسيكي</option><option value="lined">مسطّر كلاسيكي</option><option value="dotted">منقّط هادئ</option>
+              </select>
+            </label>
+            <label>كلمة سر الخريج (لتعديل الدفتر) <input id="cfgOwnerPass" oninput="draftCfg()" placeholder="2026" /></label>
+            <label>نوع العلامة المائية
+              <select id="cfgWmType" onchange="draftCfg()">
+                <option value="text">كتابة</option><option value="image">صورة</option><option value="none">بدون</option>
+              </select>
+            </label>
+            <label>نص العلامة المائية <input id="cfgWatermark" oninput="draftCfg()" /></label>
+            <label>صورة العلامة المائية <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'watermarkImage')" /></label>
+            <label>شفافية العلامة المائية (<span id="wmOpacityVal">10%</span>) <input type="range" id="cfgWmOpacity" min="2" max="45" oninput="draftCfg()" /></label>
+            <label>حجم صورة العلامة المائية (<span id="wmSizeVal">72%</span>) <input type="range" id="cfgWmSize" min="25" max="98" oninput="draftCfg()" /></label>
+            <label>معرّف CliQ للعيدية <input id="cfgCliq" oninput="draftCfg()" /></label>
+            <label>العبارة الفكاهية للعيدية <input id="cfgNoqootJoke" oninput="draftCfg()" /></label>
+            <label>صورة الغلاف الأمامي <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'coverPhoto')" /></label>
+            <label>صورة صغيرة لصفحة الإهداء <input type="file" accept="image/*" onchange="uploadSingleImage(this, 'dedicationPhoto')" /></label>
+            <label>صور الغلاف الخلفي (اختر أكثر من صورة) <input type="file" accept="image/*" multiple onchange="uploadBackCollage(this)" /></label>
+            <label>عدد صفحات التهاني (حتى 100) <input type="number" id="cfgTotalPages" min="1" max="100" oninput="draftCfg()" /></label>
+          </div>
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="secondary" type="button" onclick="applyDecorPreset('classic')">زخرفة كلاسيكية للأسماء</button>
+            <button class="secondary" type="button" onclick="applyDecorPreset('stars')">زخرفة نجوم وتشكيل</button>
+            <button class="secondary" type="button" onclick="clearWatermarkImage()">إزالة صورة العلامة المائية</button>
+          </div>
+          <label style="margin-top:10px;">نص صفحة الشكر والإهداء <textarea id="cfgDedication" rows="4" oninput="draftCfg()"></textarea></label>
+          <label style="margin-top:10px;">العبارة الختامية (الغلاف الخلفي) <input id="cfgBackQuote" dir="ltr" style="text-align:left;" oninput="draftCfg()" /></label>
+          <div class="check-row">
+            <input type="checkbox" id="cfgRequireApproval" onchange="draftCfg()" />
+            <label for="cfgRequireApproval" style="margin:0; font-size:0.9rem;">إخفاء المباركات الجديدة تلقائياً حتى يضغط الخريج "موافقة وإظهار للجميع"</label>
+          </div>
         </div>
       </div>
-
-      <div class="stage">
-        <div class="book-sheet" id="bookSheet"></div>
-      </div>
-
+      <div class="stage"><div class="book-sheet" id="bookSheet"></div></div>
       <div class="nav">
         <button class="secondary" id="prevBtn" onclick="go(-1)">الصفحة السابقة</button>
         <div id="pageLabel" style="color:#f8f1e7; font-weight:700;">الغلاف</div>
+        <div class="page-jump no-print">
+          <span>رقم الصفحة:</span>
+          <input id="pageSearchInput" type="number" min="1" max="100" placeholder="1-100" onkeydown="if(event.key==='Enter') jumpToGuestPage()" />
+          <button class="secondary" type="button" onclick="jumpToGuestPage()">بحث</button>
+        </div>
         <button id="nextBtn" onclick="go(1)">الصفحة التالية</button>
       </div>
     </div>
   </div>
-
   <script>
-    const DB_KEY = "grad_platform_db_v1";
-    const params = new URLSearchParams(location.search);
-    const activeBookId = params.get("book");
-    const mode = params.get("mode"); // owner | guest | null (dev hub)
-    const isGuest = mode === "guest";
-    const isOwner = mode === "owner";
-
+    const LEGACY_DB_KEY = "grad_platform_db_v1", DB_KEY = "grad_platform_db_v2";
+    const params = new URLSearchParams(location.search), activeBookId = params.get("book"), mode = params.get("mode");
+    const isGuest = mode === "guest", isOwner = mode === "owner";
     const defaultBook = {
-      name: "أزهار",
-      major: "خريجة 2026",
-      year: "2026",
-      footerName: "أزهار",
-      footerYear: "2026",
-      uni: "Yarmouk University",
-      color: "#c82857",
-      layout: "lined", // plain | lined | dotted
-      ownerPass: "2026",
-      wmType: "text",
-      watermark: "أزهار",
-      watermarkImage: "",
-      wmOpacity: 10,
-      wmSize: 72,
-      cliq: "GRAD-CLIQ",
+      name: "أزهار", decoratedNames: "", major: "خريجة 2026", year: "2026", footerName: "أزهار", footerYear: "2026",
+      uni: "Yarmouk University", color: "#c82857", coverFrame: "arch", layout: "lined", ownerPass: "2026", dataLocked: false,
+      wmType: "text", watermark: "أزهار", watermarkImage: "", wmOpacity: 10, wmSize: 72, cliq: "GRAD-CLIQ",
       noqootJoke: "حبينا ننقّطك أول الناس... بس الدنيا إلكترونية، الكليك جاهز وبدون فكة!",
       dedicationText: "إلى تلك النفس التي كانت تحلم وتتردد، ثم رغم كل شيء... مضت.\nإلى كل لحظة تعب وصبر، واليوم أكتب هذه السطور بامتنان عظيم لكل من كان جزءاً من هذه الرحلة.",
       backQuote: '"The chapter closes, but the book is just getting interesting."',
-      coverPhoto: "",
-      dedicationPhoto: "",
-      backPhotos: [],
-      totalGuestPages: 8,
-      requireApproval: true,
-      currentSlide: 0,
-      pages: {}
+      coverPhoto: "", dedicationPhoto: "", backPhotos: [], totalGuestPages: 8, requireApproval: true, currentSlide: 0, pages: {}
     };
-
-    const defaultDB = {
-      devPass: "2810",
-      books: {}
-    };
-
-    let db = loadDB();
-    let state = null;
-
+    const defaultDB = { devPass: "2810", books: {} };
+    let db = loadDB(), state = null;
     function loadDB() {
       try {
         const raw = localStorage.getItem(DB_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            devPass: parsed.devPass || "2810",
-            books: parsed.books && typeof parsed.books === "object" ? parsed.books : {}
-          };
-        }
+        if (raw) { const p = JSON.parse(raw); return { devPass: p.devPass || "2810", books: p.books && typeof p.books === "object" ? p.books : {} }; }
+        const leg = localStorage.getItem(LEGACY_DB_KEY);
+        if (leg) { const p = JSON.parse(leg); const m = { devPass: p.devPass || "2810", books: p.books && typeof p.books === "object" ? p.books : {} }; localStorage.setItem(DB_KEY, JSON.stringify(m)); return m; }
       } catch {}
       return structuredClone(defaultDB);
     }
-
-    function saveDB() {
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-    }
-
-    function save() {
-      if (!activeBookId) return;
-      db.books[activeBookId] = state;
-      saveDB();
-    }
-
-    function goHome() {
-      location.href = location.pathname;
-    }
-
-    function makeBookUrl(id, m) {
-      const u = new URL(location.href);
-      u.search = "";
-      u.searchParams.set("book", id);
-      u.searchParams.set("mode", m);
-      return u.toString();
-    }
-
-    // ===== واجهة المطور =====
+    function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    function save() { if (!activeBookId) return; db.books[activeBookId] = state; saveDB(); }
+    function goHome() { location.href = location.pathname; }
+    function makeBookUrl(id, m) { const u = new URL(location.href); u.search = ""; u.searchParams.set("book", id); u.searchParams.set("mode", m); return u.toString(); }
     function loginDev() {
-      const val = document.getElementById("devPassInput").value.trim();
-      if (val !== db.devPass) {
-        alert("كلمة سر المطور غير صحيحة.");
-        return;
-      }
-      sessionStorage.setItem("grad_dev_auth", "1");
-      renderDevHub();
+      if (document.getElementById("devPassInput").value.trim() !== db.devPass) return alert("كلمة سر المطور غير صحيحة.");
+      sessionStorage.setItem("grad_dev_auth", "1"); renderDevHub();
     }
-
-    function logoutDev() {
-      sessionStorage.removeItem("grad_dev_auth");
-      renderDevHub();
-    }
-
-    function toggleDevSettings() {
-      document.getElementById("devSettingsPanel").classList.toggle("open");
-      document.getElementById("newDevPass").value = db.devPass;
-    }
-
-    function changeDevPassword() {
-      const np = document.getElementById("newDevPass").value.trim();
-      if (!np) return alert("اكتب كلمة سر صالحة.");
-      db.devPass = np;
-      saveDB();
-      alert("تم تحديث كلمة سر المطور بنجاح.");
-    }
-
+    function logoutDev() { sessionStorage.removeItem("grad_dev_auth"); renderDevHub(); }
+    function toggleDevSettings() { document.getElementById("devSettingsPanel").classList.toggle("open"); document.getElementById("newDevPass").value = db.devPass; }
+    function changeDevPassword() { const np = document.getElementById("newDevPass").value.trim(); if (!np) return alert("اكتب كلمة سر صالحة."); db.devPass = np; saveDB(); alert("تم تحديث كلمة سر المطور بنجاح."); }
     function createNewBook() {
-      const name = prompt("اسم الخريج للدفتر الجديد:", "خريج جديد");
-      if (name === null) return;
-      const id = "bk_" + Date.now().toString(36);
-      db.books[id] = {
-        ...structuredClone(defaultBook),
-        name: name.trim() || "خريج جديد",
-        footerName: name.trim() || "خريج جديد",
-        watermark: name.trim() || "خريج جديد",
-        createdAt: new Date().toISOString()
-      };
-      saveDB();
-      location.href = makeBookUrl(id, "owner");
+      const name = prompt("اسم الخريج للدفتر الجديد:", "خريج جديد"); if (name === null) return;
+      const id = "bk_" + Date.now().toString(36), cleanName = name.trim() || "خريج جديد";
+      db.books[id] = { ...structuredClone(defaultBook), name: cleanName, footerName: cleanName, watermark: cleanName, dataLocked: false, createdAt: new Date().toISOString() };
+      saveDB(); location.href = makeBookUrl(id, "owner");
     }
-
-    function deleteBook(id) {
-      if (!confirm("هل أنت متأكد من حذف هذا الدفتر نهائياً؟")) return;
-      delete db.books[id];
-      saveDB();
-      renderDevHub();
-    }
-
-    function copyText(txt, msg) {
-      navigator.clipboard?.writeText(txt);
-      alert(msg + "\n" + txt);
-    }
-
+    function deleteBook(id) { if (!confirm("هل أنت متأكد من حذف هذا الدفتر نهائياً؟")) return; delete db.books[id]; saveDB(); renderDevHub(); }
+    function copyText(txt, msg) { navigator.clipboard?.writeText(txt); alert(msg + "\n" + txt); }
     function exportAllBooksJSON() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `all-grad-books-backup.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
+      a.download = "all-grad-books-backup.json"; document.body.appendChild(a); a.click(); a.remove();
     }
-
     function importAllBooksJSON(input) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed && parsed.books && typeof parsed.books === "object") {
-            db.books = { ...db.books, ...parsed.books };
-            if (parsed.devPass) db.devPass = parsed.devPass;
-            saveDB();
-            renderDevHub();
-            alert("تم استيراد جميع الدفاتر بنجاح.");
-          } else {
-            alert("ملف النسخة الاحتياطية غير صالح.");
-          }
-        } catch {
-          alert("تعذر قراءة ملف JSON.");
-        } finally {
-          input.value = "";
-        }
-      };
-      reader.readAsText(file);
+      const f = input.files?.[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { try { const p = JSON.parse(r.result); if (p?.books && typeof p.books === "object") { db.books = { ...db.books, ...p.books }; if (p.devPass) db.devPass = p.devPass; saveDB(); renderDevHub(); alert("تم استيراد جميع الدفاتر بنجاح."); } else alert("ملف غير صالح."); } catch { alert("تعذر قراءة JSON."); } finally { input.value = ""; } };
+      r.readAsText(f);
     }
-
     function renderDevHub() {
       document.getElementById("devView").classList.remove("hidden");
       const authed = sessionStorage.getItem("grad_dev_auth") === "1";
-      document.getElementById("devAuthBox").classList.toggle("hidden", authed);
-      document.getElementById("devDashboard").classList.toggle("hidden", !authed);
+      document.getElementById("devAuthBox").classList.toggle("hidden", authed); document.getElementById("devDashboard").classList.toggle("hidden", !authed);
       if (!authed) return;
-
-      const ids = Object.keys(db.books);
-      document.getElementById("booksCount").textContent = ids.length;
-      const list = document.getElementById("booksList");
-
-      if (!ids.length) {
-        list.innerHTML = `<p style="opacity:0.75;">لا توجد دفاتر بعد. اضغط "+ إنشاء دفتر جديد" للبدء.</p>`;
-        return;
-      }
-
-      list.innerHTML = ids.map(id => {
-        const b = db.books[id];
-        const ownerUrl = makeBookUrl(id, "owner");
-        const guestUrl = makeBookUrl(id, "guest");
-        const countMsgs = Object.values(b.pages || {}).filter(p => p.submitted).length;
-        return `
-          <div class="book-item">
-            <h4>${esc(b.name || "بدون اسم")}</h4>
-            <div class="meta">سنة ${esc(b.year || "")} • ${esc(b.major || "")} • التهاني: ${countMsgs}</div>
-            <div class="meta">كلمة سر الخريج: <b>${esc(b.ownerPass || "2026")}</b></div>
-            <div class="item-btns">
-              <button onclick="location.href='${ownerUrl}'">فتح وتعديل</button>
-              <button class="secondary" onclick="copyText('${ownerUrl}', 'تم نسخ رابط الخريج:')">رابط الخريج</button>
-              <button class="secondary" onclick="copyText('${guestUrl}', 'تم نسخ رابط المباركين:')">رابط المباركين</button>
-              <button class="danger" onclick="deleteBook('${id}')">حذف</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const ids = Object.keys(db.books); document.getElementById("booksCount").textContent = ids.length;
+      document.getElementById("booksList").innerHTML = ids.length ? ids.map(id => {
+        const b = db.books[id], o = makeBookUrl(id, "owner"), g = makeBookUrl(id, "guest"), c = Object.values(b.pages || {}).filter(p => p.submitted).length;
+        return `<div class="book-item"><h4>${esc(b.name || "بدون اسم")}</h4><div class="meta">سنة ${esc(b.year || "")} • ${esc(b.major || "")} • التهاني: ${c}</div><div class="meta">كلمة سر الخريج: <b>${esc(b.ownerPass || "2026")}</b> • الحالة: ${b.dataLocked ? "مثبّت" : "قابل للتعديل"}</div><div class="item-btns"><button onclick="location.href='${o}'">فتح وتعديل</button><button class="secondary" onclick="copyText('${o}','تم نسخ رابط الخريج:')">رابط الخريج</button><button class="secondary" onclick="copyText('${g}','تم نسخ رابط المباركين:')">رابط المباركين</button><button class="danger" onclick="deleteBook('${id}')">حذف</button></div></div>`;
+      }).join("") : `<p style="opacity:0.75;">لا توجد دفاتر بعد.</p>`;
     }
-
-    // ===== دخول الخريج =====
     function loginOwner() {
-      const val = document.getElementById("ownerPassInput").value.trim();
-      const expected = state.ownerPass || "2026";
-      const devOk = sessionStorage.getItem("grad_dev_auth") === "1";
-      if (val !== expected && !devOk) {
-        alert("كلمة سر الخريج غير صحيحة.");
-        return;
-      }
-      sessionStorage.setItem(`grad_owner_auth_${activeBookId}`, "1");
-      document.getElementById("ownerAuthBox").classList.add("hidden");
-      document.getElementById("bookView").classList.remove("hidden");
-      syncCfgInputs();
-      render();
+      const val = document.getElementById("ownerPassInput").value.trim(), expected = state.ownerPass || "2026", devOk = sessionStorage.getItem("grad_dev_auth") === "1";
+      if (val !== expected && !devOk) return alert("كلمة سر الخريج غير صحيحة.");
+      sessionStorage.setItem(`grad_owner_auth_${activeBookId}`, "1"); document.getElementById("ownerAuthBox").classList.add("hidden"); document.getElementById("bookView").classList.remove("hidden"); syncCfgInputs(); render();
     }
-
-    // ===== دوال الدفتر =====
     function exportBackupJSON() {
-      if (isGuest) return;
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        version: "grad_sim_book_v5",
-        data: state
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      const safeName = (state.name || "graduation").replace(/[^\w\u0600-\u06FF-]+/g, "_");
-      a.href = url;
-      a.download = `backup-${safeName}-${state.year || "2026"}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      if (isGuest) return; const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), version: "grad_sim_book_v7", data: state }, null, 2)], { type: "application/json" }));
+      a.download = `backup-${(state.name || "graduation").replace(/[^\w\u0600-\u06FF-]+/g, "_")}-${state.year || "2026"}.json`; document.body.appendChild(a); a.click(); a.remove();
     }
-
     function importBackupJSON(input) {
-      if (isGuest) return;
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const importedData = parsed && typeof parsed === "object" && parsed.data ? parsed.data : parsed;
-          if (!importedData || typeof importedData !== "object") {
-            alert("ملف JSON غير صالح.");
-            return;
-          }
-          const mergedPages = (importedData.pages && typeof importedData.pages === "object") ? importedData.pages : {};
-          state = {
-            ...structuredClone(defaultBook),
-            ...importedData,
-            pages: mergedPages,
-            currentSlide: 0
-          };
-          save();
-          syncCfgInputs();
-          render();
-          alert("تم استيراد النسخة الاحتياطية بنجاح.");
-        } catch {
-          alert("تعذر قراءة ملف JSON. تأكد من سلامة الملف.");
-        } finally {
-          input.value = "";
-        }
-      };
-      reader.readAsText(file);
+      if (isGuest) return; const f = input.files?.[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { try { const p = JSON.parse(r.result), d = p?.data ? p.data : p; if (!d || typeof d !== "object") return alert("ملف غير صالح."); state = { ...structuredClone(defaultBook), ...d, pages: d.pages && typeof d.pages === "object" ? d.pages : {}, currentSlide: 0 }; save(); syncCfgInputs(); render(); alert("تم استيراد النسخة الاحتياطية بنجاح."); } catch { alert("تعذر قراءة JSON."); } finally { input.value = ""; } };
+      r.readAsText(f);
     }
-
-    function esc(s = "") {
-      return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function totalSlides() {
-      return 3 + Number(state.totalGuestPages) + 1;
-    }
-
-    function layoutClass() {
-      if (state.layout === "lined") return "layout-lined";
-      if (state.layout === "dotted") return "layout-dotted";
-      return "";
-    }
-
+    function esc(s = "") { return String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+    function totalSlides() { return 3 + Number(state.totalGuestPages) + 1; }
+    function layoutClass() { return state.layout === "lined" ? "layout-lined" : (state.layout === "dotted" ? "layout-dotted" : ""); }
+    function coverFrameClass() { return ({ rect: "frame-rect", circle: "frame-circle", oval: "frame-oval", double: "frame-double" })[state.coverFrame] || ""; }
     function renderWatermark() {
       if (state.wmType === "none") return "";
-      if (state.wmType === "image" && state.watermarkImage) {
-        return `<div class="watermark"><img src="${state.watermarkImage}" alt="علامة مائية" /></div>`;
-      }
-      if (state.wmType === "text" && state.watermark) {
-        return `<div class="watermark">${esc(state.watermark)}</div>`;
-      }
-      return "";
+      if (state.wmType === "image" && state.watermarkImage) return `<div class="watermark"><img src="${state.watermarkImage}" alt="علامة مائية" /></div>`;
+      return state.watermark ? `<div class="watermark">${esc(state.watermark)}</div>` : "";
     }
-
-    function toggleSettings() {
+    function toggleSettings() { if (!isGuest) { document.getElementById("settingsPanel").classList.toggle("open"); updateLockUI(); } }
+    function updateLockUI() {
+      const locked = !!state.dataLocked, wrap = document.getElementById("cfgFieldsWrap"), btn = document.getElementById("lockStateBtn"), st = document.getElementById("lockStatusText");
+      if (!wrap || !btn || !st) return; wrap.querySelectorAll("input, textarea, select").forEach(el => el.disabled = locked);
+      btn.textContent = locked ? "فتح التعديل (مؤمّن)" : "حفظ وتثبيت البيانات"; btn.className = locked ? "danger" : "";
+      st.textContent = locked ? "البيانات مثبّتة ومحفوظة." : "وضع التعديل مفتوح.";
+    }
+    function toggleLockBookData() {
       if (isGuest) return;
-      document.getElementById("settingsPanel").classList.toggle("open");
+      if (!state.dataLocked) { draftCfg(); state.dataLocked = true; save(); updateLockUI(); alert("تم حفظ وتثبيت بيانات الدفتر بنجاح."); }
+      else if (confirm("هل أنت متأكد من التعديل على بيانات الدفتر المثبّتة؟")) { state.dataLocked = false; save(); updateLockUI(); }
     }
-
-    function copyGuestLink() {
-      copyText(makeBookUrl(activeBookId, "guest"), "تم نسخ رابط المباركين (للمشاركة والتوقيع فقط بدون صلاحيات تعديل):");
+    function applyDecorPreset(type) {
+      if (isGuest || state.dataLocked) return; const base = (cfgName.value || state.name || "زيد").trim();
+      cfgDecorNames.value = type === "stars" ? `✦ ${base.split("").join("ـ")} ✦` : `꧁ ${base} ꧂`; draftCfg();
     }
-
-    function copyOwnerLink() {
-      copyText(makeBookUrl(activeBookId, "owner"), "تم نسخ رابط الخريج (محمي بكلمة سر الخريج):");
-    }
-
-    function clearWatermarkImage() {
-      if (isGuest) return;
-      state.watermarkImage = "";
-      if (state.wmType === "image") state.wmType = "text";
-      syncCfgInputs();
-      save();
-      render();
-    }
-
+    function copyGuestLink() { copyText(makeBookUrl(activeBookId, "guest"), "تم نسخ رابط المباركين:"); }
+    function copyOwnerLink() { copyText(makeBookUrl(activeBookId, "owner"), "تم نسخ رابط الخريج:"); }
+    function clearWatermarkImage() { if (isGuest || state.dataLocked) return; state.watermarkImage = ""; if (state.wmType === "image") state.wmType = "text"; syncCfgInputs(); save(); render(); }
     function syncCfgInputs() {
-      cfgName.value = state.name;
-      cfgMajor.value = state.major;
-      cfgYear.value = state.year;
-      cfgFooterName.value = state.footerName;
-      cfgFooterYear.value = state.footerYear;
-      cfgUni.value = state.uni;
-      cfgColor.value = state.color;
-      cfgLayout.value = state.layout || "plain";
-      cfgOwnerPass.value = state.ownerPass || "2026";
-      cfgWmType.value = state.wmType;
-      cfgWatermark.value = state.watermark;
-      cfgWmOpacity.value = state.wmOpacity;
-      cfgWmSize.value = state.wmSize;
-      wmOpacityVal.textContent = `${state.wmOpacity}%`;
-      wmSizeVal.textContent = `${state.wmSize}%`;
-      cfgCliq.value = state.cliq;
-      cfgNoqootJoke.value = state.noqootJoke;
-      cfgDedication.value = state.dedicationText;
-      cfgBackQuote.value = state.backQuote;
-      cfgTotalPages.value = state.totalGuestPages;
-      cfgRequireApproval.checked = state.requireApproval;
+      cfgName.value = state.name; cfgDecorNames.value = state.decoratedNames || ""; cfgMajor.value = state.major; cfgYear.value = state.year;
+      cfgFooterName.value = state.footerName; cfgFooterYear.value = state.footerYear; cfgUni.value = state.uni; cfgColor.value = state.color;
+      cfgCoverFrame.value = state.coverFrame || "arch"; cfgLayout.value = state.layout || "plain"; cfgOwnerPass.value = state.ownerPass || "2026";
+      cfgWmType.value = state.wmType; cfgWatermark.value = state.watermark; cfgWmOpacity.value = state.wmOpacity; cfgWmSize.value = state.wmSize;
+      wmOpacityVal.textContent = `${state.wmOpacity}%`; wmSizeVal.textContent = `${state.wmSize}%`; cfgCliq.value = state.cliq; cfgNoqootJoke.value = state.noqootJoke;
+      cfgDedication.value = state.dedicationText; cfgBackQuote.value = state.backQuote; cfgTotalPages.value = state.totalGuestPages; cfgRequireApproval.checked = state.requireApproval;
+      updateLockUI();
     }
-
-    function saveCfg() {
-      if (isGuest) return;
-      state.name = cfgName.value || defaultBook.name;
-      state.major = cfgMajor.value;
-      state.year = cfgYear.value;
-      state.footerName = cfgFooterName.value;
-      state.footerYear = cfgFooterYear.value;
-      state.uni = cfgUni.value;
-      state.color = cfgColor.value;
-      state.layout = cfgLayout.value;
-      state.ownerPass = cfgOwnerPass.value.trim() || "2026";
-      state.wmType = cfgWmType.value;
-      state.watermark = cfgWatermark.value;
-      state.wmOpacity = Math.max(2, Math.min(45, Number(cfgWmOpacity.value) || 10));
-      state.wmSize = Math.max(25, Math.min(98, Number(cfgWmSize.value) || 72));
-      wmOpacityVal.textContent = `${state.wmOpacity}%`;
-      wmSizeVal.textContent = `${state.wmSize}%`;
-      state.cliq = cfgCliq.value.trim();
-      state.noqootJoke = cfgNoqootJoke.value;
-      state.dedicationText = cfgDedication.value;
-      state.backQuote = cfgBackQuote.value;
-      state.totalGuestPages = Math.max(4, Math.min(30, Number(cfgTotalPages.value) || 8));
-      state.requireApproval = cfgRequireApproval.checked;
-      applyTheme();
-      save();
-      render();
+    function draftCfg() {
+      if (isGuest || state.dataLocked) return;
+      state.name = cfgName.value.trim() || state.name || "دفتر تخرج"; state.decoratedNames = cfgDecorNames.value; state.major = cfgMajor.value; state.year = cfgYear.value;
+      state.footerName = cfgFooterName.value; state.footerYear = cfgFooterYear.value; state.uni = cfgUni.value; state.color = cfgColor.value;
+      state.coverFrame = cfgCoverFrame.value; state.layout = cfgLayout.value; state.ownerPass = cfgOwnerPass.value.trim() || "2026";
+      state.wmType = cfgWmType.value; state.watermark = cfgWatermark.value; state.wmOpacity = Math.max(2, Math.min(45, Number(cfgWmOpacity.value) || 10));
+      state.wmSize = Math.max(25, Math.min(98, Number(cfgWmSize.value) || 72)); wmOpacityVal.textContent = `${state.wmOpacity}%`; wmSizeVal.textContent = `${state.wmSize}%`;
+      state.cliq = cfgCliq.value.trim(); state.noqootJoke = cfgNoqootJoke.value; state.dedicationText = cfgDedication.value; state.backQuote = cfgBackQuote.value;
+      state.totalGuestPages = Math.max(1, Math.min(100, Number(cfgTotalPages.value) || 8)); state.requireApproval = cfgRequireApproval.checked;
+      applyTheme(); save(); render();
     }
-
     function applyTheme() {
       document.documentElement.style.setProperty("--cover-bg", state.color);
       document.documentElement.style.setProperty("--wm-opacity", state.wmType === "none" ? "0" : String(state.wmOpacity / 100));
       document.documentElement.style.setProperty("--wm-size", `${state.wmSize}%`);
       headerTitle.textContent = `دفتر تخرج ${state.name}`;
-      modeBadge.textContent = isGuest ? "وضع المباركين" : "وضع الخريج (تحكم كامل)";
+      modeBadge.textContent = isGuest ? "وضع المباركين" : (state.dataLocked ? "وضع الخريج (مثبّت)" : "وضع الخريج (تحكم كامل)");
       if (isGuest) ownerActions.style.display = "none";
     }
-
     function uploadSingleImage(input, field) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        state[field] = r.result;
-        if (field === "watermarkImage") {
-          state.wmType = "image";
-          syncCfgInputs();
-        }
-        save();
-        render();
-      };
-      r.readAsDataURL(file);
+      if (state.dataLocked) return; const f = input.files?.[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { state[field] = r.result; if (field === "watermarkImage") { state.wmType = "image"; syncCfgInputs(); } save(); render(); }; r.readAsDataURL(f);
     }
-
     function uploadBackCollage(input) {
-      const files = Array.from(input.files || []).slice(0, 4);
-      if (!files.length) return;
-      const results = [];
-      let done = 0;
-      files.forEach((f, i) => {
-        const r = new FileReader();
-        r.onload = () => {
-          results[i] = r.result;
-          if (++done === files.length) {
-            state.backPhotos = results.filter(Boolean);
-            save();
-            render();
-          }
-        };
-        r.readAsDataURL(f);
-      });
+      if (state.dataLocked) return; const files = Array.from(input.files || []).slice(0, 4); if (!files.length) return; const res = []; let done = 0;
+      files.forEach((f, i) => { const r = new FileReader(); r.onload = () => { res[i] = r.result; if (++done === files.length) { state.backPhotos = res.filter(Boolean); save(); render(); } }; r.readAsDataURL(f); });
     }
-
-    function getPage(num) {
-      if (!state.pages[num]) {
-        state.pages[num] = {
-          author: "",
-          message: "",
-          imageData: "",
-          mediaUrl: "",
-          submitted: false,
-          approved: false,
-          hiddenManually: false
-        };
-      }
-      return state.pages[num];
+    function getPage(num) { return state.pages[num] || (state.pages[num] = { author: "", message: "", imageData: "", mediaUrl: "", submitted: false, approved: false, hiddenManually: false }); }
+    function uploadGuestImage(input, num) { const f = input.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { getPage(num).imageData = r.result; save(); render(); }; r.readAsDataURL(f); }
+    function submitGuestPage(e, num) { e.preventDefault(); const p = getPage(num); p.author = document.getElementById(`author_${num}`).value.trim(); p.message = document.getElementById(`msg_${num}`).value.trim(); p.mediaUrl = document.getElementById(`url_${num}`).value.trim(); p.submitted = true; p.approved = !state.requireApproval; save(); render(); }
+    function setApproval(num, val) { const p = getPage(num); p.approved = val; p.hiddenManually = !val; save(); render(); }
+    function unlockGuestPage(num) {
+      if (isGuest || !confirm(`هل أنت متأكد من إلغاء قفل صفحة التهنئة رقم ${num} وإعادة فتحها للكتابة؟`)) return;
+      state.pages[num] = { author: "", message: "", imageData: "", mediaUrl: "", submitted: false, approved: false, hiddenManually: false };
+      save(); render();
     }
-
-    function uploadGuestImage(input, num) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        getPage(num).imageData = r.result;
-        save();
-        render();
-      };
-      r.readAsDataURL(file);
-    }
-
-    function submitGuestPage(e, num) {
-      e.preventDefault();
-      const p = getPage(num);
-      p.author = document.getElementById(`author_${num}`).value.trim();
-      p.message = document.getElementById(`msg_${num}`).value.trim();
-      p.mediaUrl = document.getElementById(`url_${num}`).value.trim();
-      p.submitted = true;
-      p.approved = !state.requireApproval;
-      save();
-      render();
-    }
-
-    function setApproval(num, val) {
-      const p = getPage(num);
-      p.approved = val;
-      p.hiddenManually = !val;
-      save();
-      render();
-    }
-
-    function copyCliq() {
-      navigator.clipboard?.writeText(state.cliq);
-      alert("تم نسخ معرّف كليك: " + state.cliq + "\nألف مبروك النقوط!");
-    }
-
-    function go(delta) {
-      const next = state.currentSlide + delta;
-      if (next < 0 || next >= totalSlides()) return;
-      const sheet = document.getElementById("bookSheet");
-      sheet.classList.add(delta > 0 ? "flipping-next" : "flipping-prev");
-      setTimeout(() => {
-        state.currentSlide = next;
-        save();
-        render();
-        sheet.classList.remove("flipping-next", "flipping-prev");
-      }, 220);
-    }
-
+    function copyCliq() { navigator.clipboard?.writeText(state.cliq); alert("تم نسخ معرّف كليك: " + state.cliq); }
+    function go(d) { const n = state.currentSlide + d; if (n < 0 || n >= totalSlides()) return; const sh = document.getElementById("bookSheet"); sh.classList.add(d > 0 ? "flipping-next" : "flipping-prev"); setTimeout(() => { state.currentSlide = n; save(); render(); sh.classList.remove("flipping-next", "flipping-prev"); }, 220); }
+    function jumpToGuestPage() { const inp = document.getElementById("pageSearchInput"), t = Math.max(1, Math.min(Number(state.totalGuestPages) || 8, Number(inp.value) || 1)); inp.value = t; state.currentSlide = 2 + t; save(); render(); }
     function render() {
-      applyTheme();
-      const s = state.currentSlide;
-      const last = totalSlides() - 1;
-      prevBtn.disabled = s === 0;
-      nextBtn.disabled = s === last;
-
+      applyTheme(); const s = state.currentSlide, last = totalSlides() - 1; prevBtn.disabled = s === 0; nextBtn.disabled = s === last;
+      const si = document.getElementById("pageSearchInput"); if (si) si.max = Number(state.totalGuestPages) || 8;
       const sheet = document.getElementById("bookSheet");
-
       if (s === 0) {
         pageLabel.textContent = "الغلاف الأمامي";
-        sheet.innerHTML = `
-          <div class="cover-front">
-            <div style="font-size:1.1rem; opacity:0.9;">🎓 دفتر ذكريات التخرج</div>
-            <div class="grad-name-script">${esc(state.name)}</div>
-            <div class="cover-photo-wrap">
-              ${state.coverPhoto
-                ? `<img src="${state.coverPhoto}" alt="صورة الخريج" />`
-                : `<div style="padding:20px; font-family:system-ui; font-size:0.9rem;">ارفع صورة الخريج من<br/>"تخصيص الدفتر"</div>`
-              }
-            </div>
-            <div>
-              <div style="font-size:1.2rem; font-weight:700;">${esc(state.major)}</div>
-              <div style="opacity:0.88;">دفعة ${esc(state.year)}</div>
-            </div>
-          </div>
-        `;
+        sheet.innerHTML = `<div class="cover-front"><div style="font-size:1.1rem;opacity:0.9;">🎓 دفتر ذكريات التخرج</div><div><div class="grad-name-script">${esc(state.name)}</div>${state.decoratedNames ? `<div class="decorated-names">${esc(state.decoratedNames)}</div>` : ""}</div><div class="cover-photo-wrap ${coverFrameClass()}">${state.coverPhoto ? `<img src="${state.coverPhoto}" alt="صورة الخريج" />` : `<div style="padding:20px;font-family:system-ui;font-size:0.9rem;">ارفع صورة الخريج</div>`}</div><div><div style="font-size:1.2rem;font-weight:700;">${esc(state.major)}</div><div style="opacity:0.88;">دفعة ${esc(state.year)}</div></div></div>`;
         return;
       }
-
       if (s === 1) {
         pageLabel.textContent = "صفحة النقوط والعيدية";
-        sheet.innerHTML = `
-          <div class="noqoot-page">
-            <div>
-              <div class="badge">أول صفحة في الدفتر</div>
-              <h2 style="margin:6px 0; color:var(--cover-bg); font-size:2rem;">مبروك التخرج</h2>
-              <p style="font-size:1.15rem; margin:6px 0 0;">${esc(state.noqootJoke)}</p>
-            </div>
-
-            <div class="dinar-card">
-              <div style="font-size:0.82rem; opacity:0.9;">سند نقوط رسمي غير قابل للاسترجاع</div>
-              <div class="amount-joke">عيدية التخرج 💸</div>
-              <div class="cliq-alias-box">${esc(state.cliq || "GRAD-CLIQ")}</div>
-              <button class="no-print" onclick="copyCliq()" style="width:100%; background:#ffe89e; color:#1f3829;">نسخ كليك والنقوط علينا</button>
-            </div>
-
-            <p style="font-size:1rem; opacity:0.8; margin:0;">انسخ المعرّف وحوّل على راحتك — واللي بدك إياه مقبول حتى لو "مبروك" 😂</p>
-          </div>
-        `;
+        sheet.innerHTML = `<div class="noqoot-page"><div><div class="badge">أول صفحة في الدفتر</div><h2 style="margin:6px 0;color:var(--cover-bg);font-size:2rem;">مبروك التخرج</h2><p style="font-size:1.15rem;margin:6px 0 0;">${esc(state.noqootJoke)}</p></div><div class="dinar-card"><div style="font-size:0.82rem;opacity:0.9;">سند نقوط رسمي</div><div class="amount-joke">عيدية التخرج 💸</div><div class="cliq-alias-box">${esc(state.cliq || "GRAD-CLIQ")}</div><button class="no-print" onclick="copyCliq()" style="width:100%;background:#ffe89e;color:#1f3829;">نسخ كليك والنقوط علينا</button></div><p style="font-size:1rem;opacity:0.8;margin:0;">انسخ المعرّف وحوّل على راحتك 😂</p></div>`;
         return;
       }
-
       if (s === 2) {
         pageLabel.textContent = "الشكر والإهداء";
-        sheet.innerHTML = `
-          <div class="classic-page">
-            <div class="classic-frame ${layoutClass()}">
-              <div class="corner tl"></div><div class="corner tr"></div>
-              <div class="corner bl"></div><div class="corner br"></div>
-              <div class="cap-top">🎓</div>
-              ${renderWatermark()}
-              <div class="page-inner" style="text-align:center;">
-                <h2 style="color:var(--cover-bg); font-size:2.1rem; margin:8px 0;">${esc(state.name)}</h2>
-                <p style="white-space:pre-line; font-size:1.25rem; line-height:1.95; margin:12px 0;">${esc(state.dedicationText)}</p>
-                ${state.dedicationPhoto
-                  ? `<img src="${state.dedicationPhoto}" style="width:130px; height:160px; object-fit:cover; border-radius:10px; margin:8px auto; border:2px solid var(--accent);" />`
-                  : ""
-                }
-                <div class="page-footer">
-                  <span>${esc(state.footerName)}</span>
-                  <span>إهداء وتقدير</span>
-                  <span>${esc(state.footerYear)}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
+        sheet.innerHTML = `<div class="classic-page"><div class="classic-frame ${layoutClass()}"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="cap-top">🎓</div>${renderWatermark()}<div class="page-inner" style="text-align:center;"><h2 style="color:var(--cover-bg);font-size:2.1rem;margin:8px 0;">${esc(state.name)}</h2>${state.decoratedNames ? `<div class="decorated-names" style="color:var(--cover-dark);margin-bottom:6px;">${esc(state.decoratedNames)}</div>` : ""}<p style="white-space:pre-line;font-size:1.25rem;line-height:1.95;margin:12px 0;">${esc(state.dedicationText)}</p>${state.dedicationPhoto ? `<img src="${state.dedicationPhoto}" style="width:130px;height:160px;object-fit:cover;border-radius:10px;margin:8px auto;border:2px solid var(--accent);" />` : ""}<div class="page-footer"><span>${esc(state.footerName)}</span><span>إهداء وتقدير</span><span>${esc(state.footerYear)}</span></div></div></div></div>`;
         return;
       }
-
       if (s === last) {
-        pageLabel.textContent = "الغلاف الخلفي";
-        const pics = state.backPhotos.length ? state.backPhotos : ["", "", "", ""];
-        sheet.innerHTML = `
-          <div class="cover-back">
-            <div style="font-size:1.15rem; opacity:0.9;">ذكريات لا تُنسى • ${esc(state.name)}</div>
-            <div class="collage-grid">
-              ${pics.map(src => `
-                <div class="polaroid">
-                  ${src
-                    ? `<img src="${src}" alt="ذكرى" />`
-                    : `<div style="height:120px; background:#eee; color:#888; display:flex; align-items:center; justify-content:center; font-family:system-ui; font-size:0.8rem;">صورة ذكرى</div>`
-                  }
-                </div>
-              `).join("")}
-            </div>
-            <div>
-              <p dir="ltr" style="font-style:italic; font-size:1.15rem; margin:10px 0;">${esc(state.backQuote)}</p>
-              <div style="font-weight:700; letter-spacing:1px; margin-top:8px;">${esc(state.uni)}</div>
-            </div>
-          </div>
-        `;
+        pageLabel.textContent = "الغلاف الخلفي"; const pics = state.backPhotos.length ? state.backPhotos : ["","","",""];
+        sheet.innerHTML = `<div class="cover-back"><div style="font-size:1.15rem;opacity:0.9;">ذكريات لا تُنسى • ${esc(state.name)}</div><div class="collage-grid">${pics.map(src => `<div class="polaroid">${src ? `<img src="${src}" alt="ذكرى" />` : `<div style="height:120px;background:#eee;color:#888;display:flex;align-items:center;justify-content:center;font-family:system-ui;font-size:0.8rem;">صورة ذكرى</div>`}</div>`).join("")}</div><div><p dir="ltr" style="font-style:italic;font-size:1.15rem;margin:10px 0;">${esc(state.backQuote)}</p><div style="font-weight:700;letter-spacing:1px;margin-top:8px;">${esc(state.uni)}</div></div></div>`;
         return;
       }
-
-      const pageNum = s - 2;
-      pageLabel.textContent = `صفحة التهنئة ${pageNum} من ${state.totalGuestPages}`;
-      const p = getPage(pageNum);
+      const pageNum = s - 2; pageLabel.textContent = `صفحة التهنئة ${pageNum} من ${state.totalGuestPages}`; const p = getPage(pageNum);
       let body = "";
-
       if (p.submitted) {
-        const visibleToPublic = p.approved && !p.hiddenManually;
-        if (!visibleToPublic && isGuest) {
-          body = `
-            <div style="margin:auto 0; text-align:center;">
-              <div class="badge">تم الإرسال وقفل الصفحة</div>
-              <h3>شكراً على مباركتك الجميلة</h3>
-              <p style="font-size:1.1rem; line-height:1.8;">تم إرسال تهنئتك بنجاح وقفل الصفحة تلقائياً، وبانتظار موافقة الخريج لإظهارها للجميع.</p>
-            </div>
-          `;
-        } else {
-          body = `
-            <div>
-              <div class="badge">${visibleToPublic ? "تهنئة موثقة" : "بانتظار موافقة الخريج (مخفية عن الجميع)"}</div>
-              <h3 style="margin:6px 0; color:var(--cover-bg);">${esc(p.author || "مُهنئ")}</h3>
-              <p style="white-space:pre-line; font-size:1.25rem; line-height:1.85;">${esc(p.message)}</p>
-              ${p.imageData ? `<img src="${p.imageData}" style="max-width:100%; max-height:200px; border-radius:8px; margin-top:8px;" />` : ""}
-              ${p.mediaUrl ? `
-                <div class="no-print" style="margin-top:8px;">
-                  <a href="${esc(p.mediaUrl)}" target="_blank" rel="noopener">فتح الفيديو / الصوت المرفق</a>
-                </div>
-                <div class="qr-print-only qr-box">
-                  <img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=85x85&data=${encodeURIComponent(p.mediaUrl)}" />
-                </div>
-              ` : ""}
-              ${!isGuest ? `
-                <div class="approval-box no-print">
-                  <div style="margin-bottom:8px; font-weight:700;">هل تريد إظهار هذه المباركة للجميع؟</div>
-                  <button onclick="setApproval(${pageNum}, true)">نعم، أظهرها للجميع</button>
-                  <button class="danger" onclick="setApproval(${pageNum}, false)" style="margin-right:6px;">لا، أخفها</button>
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }
+        const vis = p.approved && !p.hiddenManually;
+        if (!vis && isGuest) body = `<div style="margin:auto 0;text-align:center;"><div class="badge">تم الإرسال وقفل الصفحة</div><h3>شكراً على مباركتك الجميلة</h3><p style="font-size:1.1rem;line-height:1.8;">بانتظار موافقة الخريج لإظهارها للجميع.</p></div>`;
+        else body = `<div><div class="badge">${vis ? "تهنئة موثقة" : "بانتظار موافقة الخريج"}</div><h3 style="margin:6px 0;color:var(--cover-bg);">${esc(p.author || "مُهنئ")}</h3><p style="white-space:pre-line;font-size:1.25rem;line-height:1.85;">${esc(p.message)}</p>${p.imageData ? `<img src="${p.imageData}" style="max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;" />` : ""}${p.mediaUrl ? `<div class="no-print" style="margin-top:8px;"><a href="${esc(p.mediaUrl)}" target="_blank" rel="noopener">فتح الفيديو / الصوت المرفق</a></div><div class="qr-print-only qr-box"><img alt="QR" src="https://api.qrserver.com/v1/create-qr-code/?size=85x85&data=${encodeURIComponent(p.mediaUrl)}" /></div>` : ""}${!isGuest ? `<div class="approval-box no-print"><div style="margin-bottom:8px;font-weight:700;">هل تريد إظهار هذه المباركة للجميع؟</div><button onclick="setApproval(${pageNum},true)">نعم، أظهرها للجميع</button><button class="danger" onclick="setApproval(${pageNum},false)" style="margin-right:6px;">لا، أخفها</button><div style="margin-top:8px;"><button class="secondary" onclick="unlockGuestPage(${pageNum})">إلغاء قفل الصفحة</button></div></div>` : ""}</div>`;
       } else {
-        body = `
-          <form class="page-form" onsubmit="submitGuestPage(event, ${pageNum})">
-            <div class="badge">متاحة للكتابة • صفحة ${pageNum}</div>
-            <label style="margin-bottom:8px;">اسمك
-              <input id="author_${pageNum}" required placeholder="اكتب اسمك هنا" />
-            </label>
-            <label style="margin-bottom:8px;">كلمة التهنئة
-              <textarea id="msg_${pageNum}" required placeholder="اكتب مباركتك للخريج..."></textarea>
-            </label>
-            <label style="margin-bottom:8px;">رابط فيديو أو صوت (اختياري)
-              <input id="url_${pageNum}" type="url" dir="ltr" style="text-align:left;" placeholder="https://..." />
-            </label>
-            <label class="no-print" style="margin-bottom:12px;">إرفاق صورة (اختياري)
-              <input type="file" accept="image/*" onchange="uploadGuestImage(this, ${pageNum})" />
-            </label>
-            <button class="no-print" type="submit" style="width:100%;">إرسال وقفل الصفحة</button>
-          </form>
-        `;
+        body = `<form class="page-form" onsubmit="submitGuestPage(event,${pageNum})"><div class="badge">متاحة للكتابة • صفحة ${pageNum}</div><label style="margin-bottom:8px;">اسمك<input id="author_${pageNum}" required placeholder="اكتب اسمك هنا" /></label><label style="margin-bottom:8px;">كلمة التهنئة<textarea id="msg_${pageNum}" required placeholder="اكتب مباركتك للخريج..."></textarea></label><label style="margin-bottom:8px;">رابط فيديو أو صوت (اختياري)<input id="url_${pageNum}" type="url" dir="ltr" style="text-align:left;" placeholder="https://..." /></label><label class="no-print" style="margin-bottom:12px;">إرفاق صورة (اختياري)<input type="file" accept="image/*" onchange="uploadGuestImage(this,${pageNum})" /></label><button class="no-print" type="submit" style="width:100%;">إرسال وقفل الصفحة</button></form>`;
       }
-
-      sheet.innerHTML = `
-        <div class="classic-page">
-          <div class="classic-frame ${layoutClass()}">
-            <div class="corner tl"></div><div class="corner tr"></div>
-            <div class="corner bl"></div><div class="corner br"></div>
-            <div class="cap-top">🎓</div>
-            ${renderWatermark()}
-            <div class="page-inner">
-              ${body}
-              <div class="page-footer">
-                <span>${esc(state.footerName)}</span>
-                <span>${esc(state.major)}</span>
-                <span>${esc(state.footerYear)}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
+      sheet.innerHTML = `<div class="classic-page"><div class="classic-frame ${layoutClass()}"><div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div><div class="cap-top">🎓</div>${renderWatermark()}<div class="page-inner">${body}<div class="page-footer"><span>${esc(state.footerName)}</span><span>${esc(state.major)}</span><span>${esc(state.footerYear)}</span></div></div></div></div>`;
     }
-
-    // ===== التوجيه بين الواجهات الثلاث =====
-    if (!activeBookId) {
-      renderDevHub();
-    } else {
-      if (!db.books[activeBookId]) {
-        db.books[activeBookId] = structuredClone(defaultBook);
-        saveDB();
-      }
+    if (!activeBookId) renderDevHub();
+    else {
+      if (!db.books[activeBookId]) { db.books[activeBookId] = structuredClone(defaultBook); saveDB(); }
       state = db.books[activeBookId];
-
       if (isOwner) {
-        const devAuthed = sessionStorage.getItem("grad_dev_auth") === "1";
-        const ownerAuthed = sessionStorage.getItem(`grad_owner_auth_${activeBookId}`) === "1";
-        if (!devAuthed && !ownerAuthed) {
-          document.getElementById("ownerAuthSub").textContent = `أدخل كلمة سر دفتر "${state.name}"`;
-          document.getElementById("ownerAuthBox").classList.remove("hidden");
-        } else {
-          document.getElementById("bookView").classList.remove("hidden");
-          syncCfgInputs();
-          render();
-        }
-      } else {
-        document.getElementById("bookView").classList.remove("hidden");
-        render();
-      }
+        const devOk = sessionStorage.getItem("grad_dev_auth") === "1", ownOk = sessionStorage.getItem(`grad_owner_auth_${activeBookId}`) === "1";
+        if (!devOk && !ownOk) { document.getElementById("ownerAuthSub").textContent = `أدخل كلمة سر دفتر "${state.name}"`; document.getElementById("ownerAuthBox").classList.remove("hidden"); }
+        else { document.getElementById("bookView").classList.remove("hidden"); syncCfgInputs(); render(); }
+      } else { document.getElementById("bookView").classList.remove("hidden"); render(); }
     }
   </script>
 </body>
