@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>منصة دفاتر التخرج</title>
+  <style>
+    :root{--accent:#c82857;--gold:#d4a63a;--ink:#2a1d1f}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#171214;color:#f7f1e8;font-family:Tahoma,"Traditional Arabic",sans-serif;padding:14px}
+    .app{width:min(1040px,100%);margin:auto}
+    .hidden{display:none!important}
+    .topbar,.card,.panel{background:#251c1f;border:1px solid rgba(212,166,58,.45);border-radius:12px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;margin-bottom:12px}
+    .topbar h1{font-size:1.05rem;color:#f5d88c;margin:0}
+    .actions{display:flex;gap:7px;flex-wrap:wrap}
+    button{border:0;border-radius:8px;padding:8px 12px;background:var(--gold);font-weight:700;cursor:pointer}
+    button.secondary{background:#3a2d31;color:#fff;border:1px solid #ffffff22}
+    button.danger{background:#a82034;color:#fff}
+    button:disabled{opacity:.4}
+    .card,.panel{padding:18px;margin-bottom:12px}
+    .auth{max-width:420px;margin:80px auto;text-align:center}
+    input,textarea,select{width:100%;padding:9px;border-radius:8px;border:1px solid #59444a;background:#140f11;color:#fff;margin-top:4px}
+    textarea{min-height:120px}
+    label{display:flex;flex-direction:column;gap:3px;font-size:.85rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .books{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+    .book{background:#171214;border:1px solid #d4a63a55;border-radius:10px;padding:12px}
+    .book h3{color:#f5d88c;margin:0 0 8px}
+    .stage{display:flex;justify-content:center;perspective:1600px}
+    .sheet{width:min(560px,100%);min-height:670px;border-radius:4px 16px 16px 4px;box-shadow:0 24px 55px #0009,inset 12px 0 22px #0002;border-right:12px solid #2c0c16;background:#fdfaf5;color:var(--ink);overflow:hidden;transition:.25s}
+    .cover{height:670px;padding:28px;text-align:center;display:flex;flex-direction:column;justify-content:space-around;align-items:center;background:linear-gradient(155deg,var(--accent),#6b112c);color:#fff}
+    .grad-name{font-size:2.8rem;font-weight:bold}
+    .photo{width:240px;height:310px;border:4px solid #fff;border-radius:140px 140px 18px 18px;overflow:hidden;background:#ffffff22;display:grid;place-items:center}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .classic{height:670px;padding:24px}
+    .frame{height:622px;border:1.5px solid #9a305073;padding:18px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+    .lined{background:repeating-linear-gradient(to bottom,#fff0 0,#fff0 31px,#9a305029 32px)}
+    .dotted{background-image:radial-gradient(#9a30503d 1px,#fff0 1px);background-size:20px 20px}
+    .watermark{position:absolute;inset:0;display:grid;place-items:center;font-size:4.5rem;font-weight:bold;color:var(--accent);opacity:.1;pointer-events:none}
+    .page-inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+    .footer{border-top:1px dashed #2a1d1f33;padding-top:8px;font-size:.9rem;display:flex;justify-content:space-between}
+    .content{text-align:center}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#f0e2c5;color:#3a260a;font-size:.8rem}
+    .approval{border:1px dashed var(--gold);border-radius:10px;padding:10px;margin-top:10px;text-align:center}
+    .nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .noqoot{height:670px;background:radial-gradient(circle at top,#fffdf8,#f3ebe0);display:flex;flex-direction:column;justify-content:space-around;align-items:center;text-align:center;padding:30px}
+    .dinar{width:min(360px,100%);background:linear-gradient(135deg,#2e6b4f,#4c9a71,#24573f);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:22px}
+    .alias{direction:ltr;background:#0004;border:1px dashed #ffe89e;padding:10px;border-radius:8px;font-size:1.2rem;margin:12px 0}
+    .back{height:670px;background:linear-gradient(155deg,#6b112c,var(--accent));color:#fff;padding:28px;text-align:center;display:flex;flex-direction:column;justify-content:space-around}
+    .collage{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .polaroid{background:#fff;padding:6px 6px 16px;height:145px}
+    .polaroid img{width:100%;height:100%;object-fit:cover}
+    @media(max-width:650px){body{padding:8px}.topbar{align-items:flex-start}.sheet{min-height:620px}.cover,.classic,.noqoot,.back{min-height:620px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div id="devView" class="hidden">
+    <div id="devAuth" class="card auth">
+      <h2>لوحة المطور</h2><p>أدخل كلمة سر المطور</p>
+      <input id="devPass" type="password" placeholder="2810">
+      <button onclick="loginDev()" style="width:100%;margin-top:8px">دخول</button>
+    </div>
+    <div id="devDash" class="hidden">
+      <div class="topbar"><h1>منصة دفاتر التخرج</h1><div class="actions">
+        <button onclick="createBook()">+ دفتر جديد</button>
+        <button class="secondary" onclick="exportDB()">تصدير النسخة</button>
+        <button class="danger" onclick="logoutDev()">قفل</button>
+      </div></div>
+      <div class="card"><h2>الدفاتر (<span id="count">0</span>)</h2><div id="books" class="books"></div></div>
+    </div>
+  </div>
+
+  <div id="ownerAuth" class="card auth hidden">
+    <h2>دخول الخريج</h2><input id="ownerPass" type="password" placeholder="كلمة السر">
+    <button onclick="loginOwner()" style="width:100%;margin-top:8px">دخول الدفتر</button>
+  </div>
+
+  <div id="bookView" class="hidden">
+    <div class="topbar">
+      <h1 id="title">دفتر التخرج</h1>
+      <div class="actions">
+        <button id="settingsBtn" class="secondary" onclick="toggleSettings()">تخصيص الدفتر</button>
+        <button class="secondary" onclick="copyLink()">نسخ رابط المباركين</button>
+        <button class="secondary" onclick="exportBook()">تصدير JSON</button>
+        <button class="secondary" onclick="home()">الرئيسية</button>
+      </div>
+    </div>
+    <div id="settings" class="panel hidden">
+      <div class="grid">
+        <label>اسم الخريج<input id="cfgName" oninput="saveCfg()"></label>
+        <label>التخصص<input id="cfgMajor" oninput="saveCfg()"></label>
+        <label>سنة التخرج<input id="cfgYear" oninput="saveCfg()"></label>
+        <label>اسم الجامعة<input id="cfgUni" oninput="saveCfg()"></label>
+        <label>لون الغلاف<input id="cfgColor" type="color" oninput="saveCfg()"></label>
+        <label>تخطيط الدفتر<select id="cfgLayout" onchange="saveCfg()"><option value="">سادة</option><option value="lined">مسطر</option><option value="dotted">منقط</option></select></label>
+        <label>كلمة سر الخريج<input id="cfgPass" oninput="saveCfg()"></label>
+        <label>معرف CliQ<input id="cfgCliq" oninput="saveCfg()"></label>
+        <label>عدد صفحات المباركات<input id="cfgPages" type="number" min="4" max="30" oninput="saveCfg()"></label>
+        <label>صورة الغلاف الأمامي<input type="file" accept="image/*" onchange="upload(this,'cover')"></label>
+        <label>صور الغلاف الخلفي<input type="file" accept="image/*" multiple onchange="uploadBack(this)"></label>
+      </div>
+      <label style="margin-top:10px">نص الشكر والإهداء<textarea id="cfgDedication" oninput="saveCfg()"></textarea></label>
+    </div>
+    <div class="stage"><div id="sheet" class="sheet"></div></div>
+    <div class="nav"><button class="secondary" id="prev" onclick="go(-1)">السابق</button><strong id="pageLabel"></strong><button id="next" onclick="go(1)">التالي</button></div>
+  </div>
+</div>
+<script>
+const DB='grad_platform_db_v1';
+const q=new URLSearchParams(location.search);
+const bookId=q.get('book'),mode=q.get('mode'),guest=mode==='guest',owner=mode==='owner';
+const defaults={name:'خريج جديد',major:'خريجة 2026',year:'2026',uni:'Yarmouk University',color:'#c82857',layout:'lined',ownerPass:'2026',cliq:'GRAD-CLIQ',dedication:'إلى كل من كان جزءاً من هذه الرحلة، وكل لحظة صبر وتعب...',cover:'',backPhotos:[],pages:{},totalPages:8,current:0};
+const defaultsDB={devPass:'2810',books:{}};
+let db=loadDB(),state;
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function loadDB(){try{return JSON.parse(localStorage.getItem(DB))||clone(defaultsDB)}catch(e){return clone(defaultsDB)}}
+function saveDB(){localStorage.setItem(DB,JSON.stringify(db))}
+function save(){if(bookId&&state){db.books[bookId]=state;saveDB()}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function home(){location.href=location.pathname}
+function url(id,m){let u=new URL(location.href);u.search='';u.searchParams.set('book',id);u.searchParams.set('mode',m);return u.toString()}
+function copyText(t){navigator.clipboard?.writeText(t);alert('تم نسخ الرابط:\n'+t)}
+function loginDev(){if(devPass.value.trim()!==db.devPass)return alert('كلمة السر غير صحيحة');sessionStorage.setItem('grad_dev','1');renderDev()}
+function logoutDev(){sessionStorage.removeItem('grad_dev');renderDev()}
+function createBook(){let name=prompt('اسم الخريج:', 'خريج جديد');if(name===null)return;let id='bk_'+Date.now().toString(36);db.books[id]={...clone(defaults),name:name||'خريج جديد',created:new Date().toISOString()};saveDB();location.href=url(id,'owner')}
+function deleteBook(id){if(confirm('حذف الدفتر نهائياً؟')){delete db.books[id];saveDB();renderDev()}}
+function exportDB(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='grad-books.json';a.click();URL.revokeObjectURL(a.href)}
+function renderDev(){devView.classList.remove('hidden');let ok=sessionStorage.getItem('grad_dev')==='1';devAuth.classList.toggle('hidden',ok);devDash.classList.toggle('hidden',!ok);if(!ok)return;let ids=Object.keys(db.books);count.textContent=ids.length;books.innerHTML=ids.length?ids.map(id=>{let b=db.books[id];return `<div class="book"><h3>${esc(b.name)}</h3><p>${esc(b.major||'')} • ${esc(b.year||'')}</p><div class="actions"><button onclick="location.href='${url(id,'owner')}'">فتح وتعديل</button><button class="secondary" onclick="copyText('${url(id,'guest')}')">رابط المباركين</button><button class="danger" onclick="deleteBook('${id}')">حذف</button></div></div>`}).join(''):'<p>لا توجد دفاتر بعد.</p>'}
+function loginOwner(){if(ownerPass.value.trim()!==(state.ownerPass||'2026'))return alert('كلمة السر غير صحيحة');sessionStorage.setItem('owner_'+bookId,'1');ownerAuth.classList.add('hidden');bookView.classList.remove('hidden');sync();render()}
+function toggleSettings(){settings.classList.toggle('hidden')}
+function copyLink(){copyText(url(bookId,'guest'))}
+function exportBook(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='graduation-book.json';a.click();URL.revokeObjectURL(a.href)}
+function sync(){cfgName.value=state.name;cfgMajor.value=state.major;cfgYear.value=state.year;cfgUni.value=state.uni;cfgColor.value=state.color;cfgLayout.value=state.layout||'';cfgPass.value=state.ownerPass||'2026';cfgCliq.value=state.cliq||'';cfgPages.value=state.totalPages||8;cfgDedication.value=state.dedication||''}
+function saveCfg(){if(guest)return;state.name=cfgName.value||defaults.name;state.major=cfgMajor.value;state.year=cfgYear.value;state.uni=cfgUni.value;state.color=cfgColor.value;state.layout=cfgLayout.value;state.ownerPass=cfgPass.value.trim()||'2026';state.cliq=cfgCliq.value.trim();state.totalPages=Math.max(4,Math.min(30,+cfgPages.value||8));state.dedication=cfgDedication.value;save();apply();render()}
+function apply(){document.documentElement.style.setProperty('--accent',state.color);title.textContent='دفتر تخرج '+state.name;if(guest)settingsBtn.classList.add('hidden')}
+function upload(input,field){let f=input.files?.[0];if(!f)return;let r=new FileReader;r.onload=()=>{state[field]=r.result;save();render()};r.readAsDataURL(f)}
+function uploadBack(input){let fs=[...input.files].slice(0,4),out=[],n=0;if(!fs.length)return;fs.forEach((f,i)=>{let r=new FileReader;r.onload=()=>{out[i]=r.result;if(++n===fs.length){state.backPhotos=out.filter(Boolean);save();render()}};r.readAsDataURL(f)})}
+function getPage(n){return state.pages[n]||(state.pages[n]={author:'',message:'',image:'',submitted:false,approved:true})}
+function submit(e,n){e.preventDefault();let p=getPage(n);p.author=document.querySelector('#author_'+n).value.trim();p.message=document.querySelector('#message_'+n).value.trim();p.submitted=true;save();render()}
+function uploadGuest(input,n){let f=input.files?.[0];if(!f)return;let r=new FileReader;r.onload=()=>{getPage(n).image=r.result;save();render()};r.readAsDataURL(f)}
+function approve(n,v){getPage(n).approved=v;save();render()}
+function total(){return state.totalPages+3}
+function go(d){let n=state.current+d;if(n<0||n>=total())return;state.current=n;save();render()}
+function render(){apply();let s=state.current,last=total()-1;prev.disabled=s===0;next.disabled=s===last;let html='';
+  if(s===0){pageLabel.text='الغلاف الأمامي';html=`<div class="cover"><div>🎓 دفتر ذكريات التخرج</div><div class="grad-name">${esc(state.name)}</div><div class="photo">${state.cover?`<img src="${state.cover}">`:'ارفع صورة الخريج من إعدادات الدفتر'}</div><div><b>${esc(state.major)}</b><br>دفعة ${esc(state.year)}</div></div>`}
+  else if(s===1){pageLabel.text='صفحة العيدية';html=`<div class="noqoot"><div><span class="badge">أول صفحة في الدفتر</span><h2 style="color:var(--accent)">مبروك التخرج</h2></div><div class="dinar"><div>سند نقوط رسمي</div><div class="alias">${esc(state.cliq)}</div><button onclick="copyText('${esc(state.cliq)}')">نسخ معرف كليك</button></div><p>عيدية التخرج الإلكترونيّة 💸</p></div>`}
+  else if(s===2){pageLabel.text='الشكر والإهداء';html=`<div class="classic"><div class="frame ${state.layout==='lined'?'lined':''}${state.layout==='dotted'?' dotted':''}"><div class="watermark">${esc(state.name)}</div><div class="page-inner"><div class="content"><h2 style="color:var(--accent)">الشكر والإهداء</h2><p style="white-space:pre-line;font-size:1.2rem;line-height:1.8">${esc(state.dedication)}</p></div><div class="footer"><span>${esc(state.name)}</span><span>${esc(state.year)}</span></div></div></div></div>`}
+  else if(s===last){pageLabel.text='الغلاف الخلفي';let pics=state.backPhotos.length?state.backPhotos:['','','',''];html=`<div class="back"><div>ذكريات لا تُنسى • ${esc(state.name)}</div><div class="collage">${pics.map(x=>`<div class="polaroid">${x?`<img src="${x}">`:'صورة ذكرى'}</div>`).join('')}</div><div><b>${esc(state.uni)}</b></div></div>`}
+  else{let n=s-2;p=getPage(n);pageLabel.text=`صفحة التهنئة ${n} من ${state.totalPages}`;let body='';
+    if(p.submitted){body=p.approved?`<div><span class="badge">تهنئة موثقة</span><h3>${esc(p.author||'مهنئ')}</h3><p style="white-space:pre-line;font-size:1.25rem">${esc(p.message)}</p>${p.image?`<img src="${p.image}" style="max-width:100%;max-height:180px">`:''}${!guest?`<div class="approval"><button onclick="approve(${n},true)">إظهار للجميع</button> <button class="danger" onclick="approve(${n},false)">إخفاء</button></div>`:''}</div>`:`<div class="content"><span class="badge">بانتظار الموافقة</span><h3>تم إرسال المباركة بنجاح</h3></div>`}
+    else{body=guest?`<form class="content" onsubmit="submit(event,${n})"><span class="badge">متاحة للكتابة • صفحة ${n}</span><label style="margin:10px 0">اسمك<input id="author_${n}" required></label><label>كلمة التهنئة<textarea id="message_${n}" required></textarea></label><label style="margin:10px 0">إرفاق صورة<input type="file" accept="image/*" onchange="uploadGuest(this,${n})"></label><button type="submit" style="width:100%">إرسال المباركة</button></form>`:`<div class="content"><span class="badge">صفحة تهنئة فارغة</span><p>شارك رابط المباركين ليتمكن الزوار من الكتابة.</p></div>`}
+    html=`<div class="classic"><div class="frame ${state.layout==='lined'?'lined':''}${state.layout==='dotted'?' dotted':''}"><div class="watermark">${esc(state.name)}</div><div class="page-inner">${body}<div class="footer"><span>${esc(state.name)}</span><span>${esc(state.major)}</span><span>${esc(state.year)}</span></div></div></div></div>`
+  }
+  sheet.innerHTML=html
+}
+if(!bookId){renderDev()}
+else{if(!db.books[bookId]){db.books[bookId]=clone(defaults);saveDB()}state=db.books[bookId];if(owner&&!sessionStorage.getItem('owner_'+bookId)&&sessionStorage.getItem('grad_dev')!=='1'){ownerAuth.classList.remove('hidden')}else{bookView.classList.remove('hidden');sync();render()}}
+</script>
+</body>
+</html>
